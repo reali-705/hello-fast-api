@@ -1,0 +1,58 @@
+[project]
+name = "hello-fast-api"
+version = "0.1.0"
+description = "Descrição do projeto."
+authors = [
+    { name = "Alessandro Reali", email = "alessandro.reali.3110@gmail.com" },
+]
+
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy",
+    "pydantic-settings",
+    "email-validator",
+    "passlib[bcrypt]",
+    "pyjwt",
+    "python-multipart",
+]
+
+[project.urls]
+"GitHub" = "https://github.com/reali-705/hello-fast-api"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "httpx",
+    "psycopg2-binary",  
+]
+
+
+# =========================================================
+# CONFIGURAÇÃO DO PYTEST
+# =========================================================
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-vv -s --strict-markers --tb=short"
+testpaths = ["tests"]
+pythonpath = "src"
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*", "*_test"]
+markers = [
+    "unit: Testes unitários puros (lógica interna, sem banco de dados).",
+    "integration: Testes de integração (usa banco de dados/SQLAlchemy).",
+    "api: Testes de rotas da API (requisições HTTP).",
+    "contract: Testes de contrato/schemas (validar se os docs/json estão ok)."
+]
+
+# =========================================================
+# CONFIGURAÇÃO DO PYLINT
+# =========================================================
+# [tool.pylint.MAIN]
+# Evita avisos sobre classes sem __init__ ou poucos métodos públicos (comum em Models/Schemas)
+# disable = ["R0903", "C0114", "C0115", "C0116"]
+
+[tool.pylint.TYPECHECK]
+generated-members = ["sqlalchemy.sql.func"]
